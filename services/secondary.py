@@ -161,7 +161,7 @@ class SecondaryModel:
         geom = gpd.points_from_xy(infrastructure['Lat'], infrastructure['Long'])
         gdf = gpd.GeoDataFrame(infrastructure, geometry=geom, crs='epsg:4326').to_crs(G_proj.graph['crs'])
         ne = ox.nearest_edges(G_proj, X=gdf['geometry'].x, Y=gdf['geometry'].y)
-        nearest_edge = pd.DataFrame(ne, columns=["u", "v", "x"])
+        nearest_edge = pd.DataFrame(np.asarray(ne).tolist(), columns=["u", "v", "x"])
 
         infrastructure["u"] = nearest_edge["u"]
         infrastructure["v"] = nearest_edge["v"]
@@ -219,7 +219,7 @@ class SecondaryModel:
         geom = gpd.points_from_xy(infrastructure['Lat'], infrastructure['Long'])
         gdf = gpd.GeoDataFrame(infrastructure, geometry=geom, crs='epsg:4326').to_crs(G_proj.graph['crs'])
         ne = ox.nearest_edges(G_proj, X=gdf['geometry'].x, Y=gdf['geometry'].y)
-        nearest_edge = pd.DataFrame(ne, columns=["u", "v", "x"])
+        nearest_edge = pd.DataFrame(np.asarray(ne).tolist(), columns=["u", "v", "x"])
 
 
         infrastructure["u"] = nearest_edge["u"]
